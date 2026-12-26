@@ -86,6 +86,28 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Add sorting"].waitForExistence(timeout: 5))
     }
 
+    func testPastesAScreenshot() {
+        UIPasteboard.general.image = UIGraphicsImageRenderer(size: CGSize(width: 300, height: 600)).image {
+            UIColor.systemIndigo.setFill(); $0.fill(CGRect(x: 0, y: 0, width: 300, height: 600))
+        }
+        app.launchArguments = ["-demo"]
+        app.launch()
+        tap(app.buttons["tab-Projects"])
+        tap(app.staticTexts["Garden shelf"])
+        Thread.sleep(forTimeInterval: 2)
+        shot("16-ready-to-paste")
+        tap(app.buttons["Paste"].firstMatch)
+        XCTAssertTrue(app.buttons["Screenshot 1"].waitForExistence(timeout: 10))
+        shot("17-pasted")
+        tap(app.buttons["Save note"])
+        XCTAssertTrue(app.buttons["Open screenshot"].waitForExistence(timeout: 5))
+        tap(app.buttons["Open screenshot"])
+        shot("18-full-size")
+        tap(app.buttons["Close"])
+        tap(app.buttons["Make it a task"])
+        XCTAssertTrue(app.staticTexts["Screenshot"].waitForExistence(timeout: 5))
+    }
+
     func testDeskBoard() {
         app.launchArguments = ["-demo"]
         app.launch()

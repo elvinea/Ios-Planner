@@ -87,12 +87,11 @@ struct RootView: View {
                     .accessibilityIdentifier("tab-\(item.rawValue)")
                 }
             }
-            .padding(6).background(.white, in: .capsule)
-            .shadow(color: Color(hex: 0x283250).opacity(0.14), radius: 12, y: 6)
+            .padding(6).background { Capsule().fill(.white).shadow(color: Color(hex: 0x283250).opacity(0.14), radius: 12, y: 6) }
             Button { capturing = true } label: {
                 Image(systemName: "plus").font(.title.weight(.bold)).foregroundStyle(.white)
-                    .frame(width: 64, height: 64).background(Color.brand, in: .circle)
-                    .shadow(color: Color.brand.opacity(0.3), radius: 10, y: 6)
+                    .frame(width: 64, height: 64)
+                    .background { Circle().fill(Color.brand).shadow(color: Color.brand.opacity(0.3), radius: 10, y: 6) }
             }
             .accessibilityLabel("New idea").accessibilityIdentifier("add")
         }

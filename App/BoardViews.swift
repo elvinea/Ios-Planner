@@ -26,8 +26,7 @@ struct BoardView: View {
                         }
                         .frame(maxWidth: .infinity, minHeight: 64)
                         .foregroundStyle(on ? .white : Color.ink)
-                        .background(on ? Color.brand : .white, in: .rect(cornerRadius: 22, style: .continuous))
-                        .shadow(color: Color(hex: 0x283250).opacity(0.07), radius: 9, y: 5)
+                        .background { RoundedRectangle(cornerRadius: 22, style: .continuous).fill(on ? Color.brand : .white).softShadow() }
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(on ? .isSelected : [])

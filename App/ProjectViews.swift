@@ -110,12 +110,12 @@ struct ProjectEditor: View {
                     }.bubble()
                     HStack { SectionTitle("Area"); Spacer(); AreaSwitch(area: $project.area) }
                     SectionTitle("Colour")
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 48))], spacing: 8) {
+                    HStack(spacing: 0) {
                         ForEach(Tint.allCases) { tint in
                             Button { project.tint = tint } label: {
                                 Circle().fill(tint.soft).frame(width: 44, height: 44)
                                     .overlay { if tint == project.tint { Circle().stroke(tint.ink, lineWidth: 3); Image(systemName: "checkmark").font(.headline).foregroundStyle(tint.ink) } }
-                            }.accessibilityLabel(tint.rawValue).accessibilityAddTraits(tint == project.tint ? .isSelected : [])
+                            }.frame(maxWidth: .infinity).accessibilityLabel(tint.rawValue).accessibilityAddTraits(tint == project.tint ? .isSelected : [])
                         }
                     }.bubble(26, padding: 12)
                     SectionTitle("Icon")
@@ -228,7 +228,7 @@ struct ProjectPage: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { sending = true } label: {
-                    Label("Send to Claude", systemImage: "square.and.arrow.up").labelStyle(.titleAndIcon).font(.subheadline.weight(.bold))
+                    Label("Send to Claude", systemImage: "square.and.arrow.up").labelStyle(.titleAndIcon).font(.subheadline.weight(.bold)).foregroundStyle(.white)
                 }.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).accessibilityIdentifier("send")
             }
         }

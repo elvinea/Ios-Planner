@@ -49,11 +49,13 @@ struct ProjectTile: View {
 }
 
 extension View {
+    /// Goes on the shape behind the content, never the content, or the text gets a shadow too.
+    func softShadow() -> some View { shadow(color: Color(hex: 0x283250).opacity(0.07), radius: 9, y: 5) }
+
     func bubble(_ radius: CGFloat = 26, padding: CGFloat = 16) -> some View {
         self.padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.white, in: .rect(cornerRadius: radius, style: .continuous))
-            .shadow(color: Color(hex: 0x283250).opacity(0.07), radius: 9, y: 5)
+            .background { RoundedRectangle(cornerRadius: radius, style: .continuous).fill(.white).softShadow() }
     }
 }
 
@@ -101,8 +103,7 @@ struct BubblePicker<Value: Hashable>: View {
             }
         }
         .padding(3)
-        .background(.white, in: .capsule)
-        .shadow(color: Color(hex: 0x283250).opacity(0.07), radius: 9, y: 5)
+        .background { Capsule().fill(.white).softShadow() }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }

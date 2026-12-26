@@ -78,10 +78,10 @@ struct CaptureView: View {
                         if !images.isEmpty { PictureRow(ids: images) { id in images.removeAll { $0 == id } } }
                         AddPictures(images: $images, text: $text)
                     }.bubble(32, padding: 18)
-                    BubblePicker(label: "Save as", options: [(false, "Card on the board"), (true, "Just a note")], value: $asNote)
                     HStack { SectionTitle("Which project?"); Spacer(); AreaSwitch(area: $area) }
                     ProjectChips(area: area, picked: $project)
                     Button { addingProject = true } label: { Label("New project", systemImage: "plus") }.buttonStyle(Pill(look: .white, height: 48, wide: false))
+                    BubblePicker(label: "Save as", options: [(false, "Card on the board"), (true, "Just a note")], value: $asNote)
                 }.padding(20)
             }
             .scrollDismissesKeyboard(.interactively)
@@ -105,8 +105,17 @@ struct CaptureView: View {
         }
         .fontDesign(.rounded)
         .interactiveDismissDisabled(!empty)
-        .onChange(of: area) { if store.project(project)?.area != area { project = nil } }
-        .onAppear { if inbox == nil { typing = true } }
+        .onChange(of: area) { if store.project(project)?.area != area { project = nil; pickOnly() } }
+        .onAppear {
+            pickOnly()
+            if inbox == nil { typing = true }
+        }
+    }
+
+    /// With a single project there is nothing to choose.
+    private func pickOnly() {
+        let all = store.projects(in: area)
+        if project == nil, all.count == 1 { project = all[0].id }
     }
 
     private func save() {
