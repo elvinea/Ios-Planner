@@ -51,6 +51,7 @@ struct RootView: View {
                         }
                     }
                     .safeAreaInset(edge: .bottom, spacing: 0) { bar }
+                    .ignoresSafeArea(.keyboard, edges: .bottom)
                 }
             }
             .background(Color.ground.ignoresSafeArea())

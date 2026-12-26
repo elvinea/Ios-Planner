@@ -111,6 +111,7 @@ struct CaptureView: View {
 
     private func save() {
         guard let project else { return }
+        typing = false
         if asNote { store.add(Note(text: text.trimmed, images: images), to: project) }
         else { store.add(Store.card(text: text, images: images), to: project) }
         if let inbox { store.removeFromInbox(inbox.id) }

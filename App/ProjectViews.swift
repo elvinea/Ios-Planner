@@ -235,6 +235,7 @@ struct ProjectPage: View {
         .sheet(isPresented: $editing) { ProjectEditor(project: project, deleted: { dismiss() }) }
         .sheet(isPresented: $sending) { SendToClaudeView(project: project) }
         .sheet(item: $editNote) { NoteSheet(note: $0, project: id) }
+        .onDisappear { focus = nil }
     }
 
     private func taskRow(_ card: Card, _ project: Project) -> some View {
